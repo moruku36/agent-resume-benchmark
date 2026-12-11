@@ -1,0 +1,8 @@
+work/out/
+judge/*.snapshot.json
+runs/
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
