@@ -1,0 +1,6 @@
+*
+!Dockerfile.lcb
+!run.py
+!.lcb-upstream/
+!.lcb-upstream/lcb_runner/
+!.lcb-upstream/lcb_runner/**

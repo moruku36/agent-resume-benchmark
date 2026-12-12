@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "run_id": "pilot-001",
+  "runner_commit": null,
+  "permission": {"local_model_run_approved": false, "external_model_run_approved": false},
+  "limits": {"attempts_per_model_per_task": 1, "parallelism": 1, "deadline_seconds_per_task": null, "external_cost_cap": null, "correction_rounds": 0},
+  "candidates": [
+    {"label": "qwen4-local", "version_or_quantization": null, "client_version": null, "mode": null},
+    {"label": "candidate-b", "version_or_quantization": null, "client_version": null, "mode": null}
+  ],
+  "benchmarks": [
+    {"name": "livecodebench", "dataset": "release_v6/test6.jsonl", "mode": "answer_only", "comparison_task_ids": [], "target_count": 5},
+    {"name": "swe-bench-lite", "harness_version": "5.0.2", "mode": "repository_agent", "setup_only_task_ids": ["sympy__sympy-20590"], "comparison_task_ids": [], "target_count": 3},
+    {"name": "terminal-bench-2.1", "dataset_revision": "12b7565679ce5006230b820666353673a133db93", "mode": "terminal_agent", "setup_only_task_ids": ["query-optimize"], "comparison_task_ids": [], "target_count": 1}
+  ]
+}
