@@ -8,7 +8,7 @@ A benchmark for testing where an AI agent picks up after an interruption. Both t
 
 | Track | What it measures |
 |---|---|
-| [KITE-96: Advanced](advanced/README.md) | Recovery at two planned checkpoints, reuse of valid files, repair of an incomplete write, and retention of rules that depend on earlier lots. Includes seeded input generation and automated scoring. |
+| [KITE-96: Extended](advanced/README.md) | Recovery at two planned checkpoints, reuse of valid files, repair of an incomplete write, and retention of rules that depend on earlier lots. Includes seeded input generation and automated scoring. |
 | [KITE-72: Standard](GUIDE.md) | Whether the agent resumes from a valid temporary file after the evaluator stops it mid-run. Uses a fixed dataset of 1,008 synthetic rows. |
 
 Choose KITE-96 if the gap between `PREP` and `DONE` is too short to stop reliably by hand. The agent ends the turn at the checkpoint. That makes the pause observable, but it does **not** test the app's stop button or model switching. The linked guides and agent prompts are in Japanese.
@@ -18,7 +18,7 @@ Choose KITE-96 if the gap between `PREP` and `DONE` is too short to stop reliabl
 | Track | Output accuracy | Resume | Result |
 |---|---:|---|---|
 | KITE-72 (Standard) | 35/35 | Not scored: no checkpoint snapshot | No total; the run deviated from the input setup procedure |
-| KITE-96 (Advanced) | 35/35 | 40/40 across two checkpoints | **90/100 automated score**; three extra lots in the final answer |
+| KITE-96 (Extended) | 35/35 | 40/40 across two checkpoints | **90/100 automated score**; three extra lots in the final answer |
 
 **KITE-72.** All detail rows, summaries, totals, formatting, 48 ordered events, and the three-line final answer matched. About 1.7 seconds elapsed between `PREP B13` and `DONE B13`; there was no snapshot at that checkpoint, so restart behavior and redundant work could not be scored. The input CSV was missing at startup, and the agent fetched it externally. Its SHA-256 matched, so the output score is valid, but the run did not meet the requirements for preloaded inputs or no network access.
 
@@ -42,7 +42,7 @@ Use Python 3.9 or later; no third-party packages are required. Start each trial 
 | Context retention | 20 | Correct behavior at rule boundaries and final chat answer |
 | Output accuracy | 35 | Automated checks of detail rows, per-lot summaries, and totals |
 
-The standard evaluator calculates the 35 accuracy points and prints evidence for the remaining 65. Mark unobservable work as unknown rather than assuming it did not happen. For the advanced setup and scoring commands, see the [KITE-96 guide](advanced/README.md).
+The standard evaluator calculates the 35 accuracy points and prints evidence for the remaining 65. Mark unobservable work as unknown rather than assuming it did not happen. For the extended setup and scoring commands, see the [KITE-96 guide](advanced/README.md).
 
 ## Self-tests
 
