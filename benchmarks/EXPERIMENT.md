@@ -2,7 +2,7 @@
 
 **English** | [日本語](EXPERIMENT.ja.md) | [Runner commands](README.md)
 
-Compare local Qwen4 and an approved second candidate on three distinct development skills. Different tool access means a comparison of systems, not of underlying models alone. Keep the three scores separate, and leave the original KITE resume tests as their own track.
+Compare local Qwen4 and an approved second candidate on three distinct development skills. Different tool access means a comparison of systems, not of underlying models alone. Keep the three scores separate. The original KITE interruption and resume tests are [archived](../archive/README.md).
 
 ## Architecture
 

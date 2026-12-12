@@ -4,7 +4,7 @@
 
 Start with the **[experiment protocol](EXPERIMENT.md)** for the architecture, comparison conditions and stop rules.
 
-These runners complement, rather than modify, the original interruption and resume tests. Use an x86_64 Linux host with Docker for grading; generation may run on another machine. See the [command-by-command setup](README.ja.md).
+These runners are the active benchmarks. The original interruption and resume tests are [archived](../archive/README.md). Use an x86_64 Linux host with Docker for grading; generation may run on another machine. See the [command-by-command setup](README.ja.md).
 
 | Benchmark | Commands | What it measures |
 |---|---|---|
