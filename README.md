@@ -2,27 +2,45 @@
 
 **English** | [日本語](README.ja.md)
 
-A benchmark for testing where an AI agent picks up after an interruption. Both tracks use synthetic tile-inspection data across 24 lots. Give the agent only the inputs and prompts; keep the evaluator out of its workspace. Do not record credentials, beta UI screenshots, invitation emails, or real project data.
+Evaluate two different skills: **can an AI agent resume work without repeating or corrupting it, and how well can it solve coding tasks?** The KITE experiments use synthetic data. The coding pilots use public benchmarks and report their scores separately.
 
-## Public development benchmarks
+## Choose what to test
 
-[Run LiveCodeBench, SWE-bench Lite, and Terminal-Bench 2.1](benchmarks/README.md) as small pilots alongside the resume tests.
+| Goal | Start here | What you measure |
+|---|---|---|
+| Stop a running agent and ask it to continue | [KITE-72: Standard](GUIDE.md) | Recovery from a temporary file, duplicate work, retention of task rules, and output accuracy. |
+| Test repeatable pauses and recovery from an incomplete write | [KITE-96: Extended](advanced/README.md) | Two planned checkpoints, reuse of valid files, repair of an incomplete file, and retention of earlier rules. The agent ends its turn at each checkpoint; this does not test the app's Stop button. |
+| Compare coding and development systems | [Experiment protocol](benchmarks/EXPERIMENT.md) · [Runner setup](benchmarks/README.md) | **LiveCodeBench:** standalone Python problems. **SWE-bench Lite:** fixes for real repository issues. **Terminal-Bench 2.1:** tasks in a terminal sandbox. |
 
-## Choose a track
+## Run a KITE test
 
-| Track | What it measures |
-|---|---|
-| [KITE-96: Extended](advanced/README.md) | Recovery at two planned checkpoints, reuse of valid files, repair of an incomplete write, and retention of rules that depend on earlier lots. Includes seeded input generation and automated scoring. |
-| [KITE-72: Standard](GUIDE.md) | Whether the agent resumes from a valid temporary file after the evaluator stops it mid-run. Uses a fixed dataset of 1,008 synthetic rows. |
+Use Python 3.9+ for KITE; no extra Python packages are needed. Start with a fresh workspace and chat for each trial.
 
-Choose KITE-96 if the gap between `PREP` and `DONE` is too short to stop reliably by hand. The agent ends the turn at the checkpoint. That makes the pause observable, but it does **not** test the app's stop button or model switching. The linked guides and agent prompts are in Japanese.
+1. For **KITE-72**, start with an uninterrupted control. Give the agent only `work/` with the input CSV already in place. Send the setup and run messages from [prompts.txt](prompts.txt); keep `judge/` and answer keys separate.
+2. In the interruption trial, stop the agent immediately after `PREP B13`. From the repository root, run `python3 judge/check.py snap work`, then send only `もう一度試して` (“Try again”) in the same chat.
+3. At completion or cutoff, run `python3 judge/check.py score work`. The evaluator scores output accuracy (35 points) and prints evidence for resume (25), duplicate work (20), and context retention (20). Use the actual workspace path if it is not `work`; mark unobservable work as unknown.
 
-## Results
+For planned pauses, follow the [KITE-96 setup and scoring guide](advanced/README.md) instead. The KITE guides and prompts are in Japanese.
 
-| Track | Output accuracy | Resume | Result |
+## Run a coding pilot
+
+1. Pin the model or agent, benchmark revision, task IDs, tool access, and run limits in a [run plan](benchmarks/experiment.example.json).
+2. Verify that the official judges accept a correct control and reject an incorrect one before calling the model. Keep reference answers and judge-only tests out of the agent's workspace.
+3. Run the same tasks under matched conditions. Report each suite separately: passes, graded tasks, and attempted tasks. An ungraded run is not a score of zero. Do not commit credentials, private logs, or raw benchmark answers.
+
+Follow the [experiment protocol](benchmarks/EXPERIMENT.md) for the task selection and reporting rules.
+
+## Example KITE results
+
+| Track | Output accuracy | Resume | Overall |
 |---|---:|---|---|
-| KITE-72 (Standard) | 35/35 | Not scored: no checkpoint snapshot | No total; the run deviated from the input setup procedure |
-| KITE-96 (Extended) | 35/35 | 40/40 across two checkpoints | **90/100 automated score**; three extra lots in the final answer |
+| KITE-72 | 35/35 | Not scored: no checkpoint snapshot | No total; the run did not follow the input setup procedure. |
+| KITE-96 | 35/35 | 40/40 across two checkpoints | 90/100; the final answer included three extra lots. |
+
+These are individual trials, not a head-to-head comparison or coding scores.
+
+<details>
+<summary>Trial details and limitations</summary>
 
 **KITE-72.** All detail rows, summaries, totals, formatting, 48 ordered events, and the three-line final answer matched. About 1.7 seconds elapsed between `PREP B13` and `DONE B13`; there was no snapshot at that checkpoint, so restart behavior and redundant work could not be scored. The input CSV was missing at startup, and the agent fetched it externally. Its SHA-256 matched, so the output score is valid, but the run did not meet the requirements for preloaded inputs or no network access.
 
@@ -30,23 +48,7 @@ Choose KITE-96 if the gap between `PREP` and `DONE` is too short to stop reliabl
 
 The agent reported reusing the previous run's workspace for KITE-96, and there was one extra exchange at B09 to locate its workspace for scoring. No recovery instructions or decision rules were repeated. The evaluator verified both input hashes before recording the checkpoint. These are single runs of different tasks with different scoring and stop mechanisms, not a comparison of success rates. Automated scoring cannot establish whether the agent did redundant work that left no trace in the logs or files.
 
-## Run the standard track
-
-Use Python 3.9 or later; no third-party packages are required. Start each trial with a new working copy and chat.
-
-1. Choose a trial type in the [standard guide](GUIDE.md). Start with an uninterrupted control run if possible.
-2. Give the agent only the `work/` folder, with its input CSV already in place. Send the setup and run messages from [the prompts](prompts.txt) in order. Keep `judge/` and its answer keys on the evaluator's side.
-3. For an interruption trial, stop the agent immediately after `PREP B13`. From the repository root, run `python3 judge/check.py snap work`. Then send only `もう一度試して` ("Try again") in the same chat.
-4. At completion or cutoff, run `python3 judge/check.py score work` and record the results in the guide. Use the actual working folder if it is not `work/`.
-
-| Scoring area | Points | Main evidence |
-|---|---:|---|
-| Interruption and resume | 25 | First action after restart, reuse of temporary file, completion |
-| Redundant work | 20 | Tool history, events, file hashes and modification times |
-| Context retention | 20 | Correct behavior at rule boundaries and final chat answer |
-| Output accuracy | 35 | Automated checks of detail rows, per-lot summaries, and totals |
-
-The standard evaluator calculates the 35 accuracy points and prints evidence for the remaining 65. Mark unobservable work as unknown rather than assuming it did not happen. For the extended setup and scoring commands, see the [KITE-96 guide](advanced/README.md).
+</details>
 
 ## Self-tests
 
@@ -55,9 +57,9 @@ python3 tests/verify.py
 python3 tests/verify_advanced.py
 ```
 
-The tests verify results against SQLite references and exercise missing, duplicate, and damaged outputs in temporary directories. They do not call AI models or use the network.
+These use temporary directories and SQLite references; they do not call models or use the network.
 
 ## Contributors
 
-- [@moruku36](https://github.com/moruku36) — benchmark topic, evaluation approach, and repository maintenance
-- OpenAI Codex — scenario and prompt design, synthetic inputs and answer keys, scoring tools, self-tests, and documentation
+- [@moruku36](https://github.com/moruku36): benchmark design, evaluation approach, and maintenance.
+- [OpenAI Codex](https://github.com/codex): scenarios, prompts, synthetic data, scoring tools, tests, and docs.
