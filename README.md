@@ -4,6 +4,10 @@
 
 A benchmark for testing where an AI agent picks up after an interruption. Both tracks use synthetic tile-inspection data across 24 lots. Give the agent only the inputs and prompts; keep the evaluator out of its workspace. Do not record credentials, beta UI screenshots, invitation emails, or real project data.
 
+## Public development benchmarks
+
+[Run LiveCodeBench, SWE-bench Lite, and Terminal-Bench 2.1](benchmarks/README.md) as small pilots alongside the resume tests.
+
 ## Choose a track
 
 | Track | What it measures |
