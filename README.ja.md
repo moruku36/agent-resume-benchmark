@@ -30,6 +30,10 @@ KITEはPython 3.9以上で動き、追加パッケージは不要です。試行
 
 課題の選び方と記録項目は [実験計画](benchmarks/EXPERIMENT.ja.md) を参照してください。
 
+## コーディング試験の結果
+
+- [Qwen4 Ultra：LiveCodeBench v6と採点環境の確認](benchmarks/results/2026-12-12-qwen4-ultra.md#日本語)：5問試行、4問採点、合格0問。SWE-bench LiteとTerminal-Bench 2.1は採点器の確認のみで、モデルの点数は未測定。
+
 ## KITEの試行例
 
 | 試験 | 成果物の正確性 | 再開 | 総合 |

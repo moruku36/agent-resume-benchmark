@@ -30,6 +30,10 @@ For planned pauses, follow the [KITE-96 setup and scoring guide](advanced/README
 
 Follow the [experiment protocol](benchmarks/EXPERIMENT.md) for the task selection and reporting rules.
 
+## Coding pilot results
+
+- [Qwen4 Ultra: LiveCodeBench v6 and evaluator checks](benchmarks/results/2026-12-12-qwen4-ultra.md): 0 passed, 4 graded, 5 attempted. SWE-bench Lite and Terminal-Bench 2.1: evaluator checks only; no model scores.
+
 ## Example KITE results
 
 | Track | Output accuracy | Resume | Overall |
