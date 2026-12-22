@@ -2,13 +2,14 @@
 
 **English** | [日本語](README.ja.md)
 
-Run small, reproducible pilots for coding and development agents. The active benchmark suite contains three tracks:
+Run small, reproducible pilots for coding and development agents. The active benchmark suite contains three development-skill tracks and a separate local-inference track:
 
 | Benchmark | What it tests |
 | --- | --- |
 | LiveCodeBench v6 | Writing standalone Python solutions to programming problems. |
 | SWE-bench Lite | Fixing issues in existing repositories and checking for regressions. |
 | Terminal-Bench 2.1 | Completing development tasks in an isolated terminal environment. |
+| [Strata community benchmark](benchmarks/strata/README.md) | Reproducible local GPU speed, latency and cache measurements with the official release-pinned runner. |
 
 ## Results
 
@@ -19,7 +20,11 @@ Run small, reproducible pilots for coding and development agents. The active ben
 
 These are fixed samples, not full-suite scores or a controlled head-to-head comparison. The reports distinguish retries, ungraded tasks, and differences in model execution conditions. An ungraded task is not a failed task.
 
-## Run a benchmark
+## Run Strata on Windows
+
+For Nemo Ultra and Qwen4 Ultra, use the [Strata runbook](benchmarks/strata/README.md). This separate speed track keeps private raw measurements out of Git, reports failures, and prepares reviewed community results for upstream. No new performance results have been collected yet.
+
+## Run a development benchmark
 
 1. Read the [experiment protocol and architecture](benchmarks/EXPERIMENT.md). Record task IDs, versions, model/tool access, and limits in the [run plan template](benchmarks/experiment.example.json).
 2. Follow the [runner setup](benchmarks/README.md). Check the official grader with a correct and incorrect control before scoring model outputs.
